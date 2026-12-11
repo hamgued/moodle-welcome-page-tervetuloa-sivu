@@ -138,54 +138,13 @@ footer.site p { margin: 0; }
         <div><label for="tLink"><span data-i18n="tLink">Profile link</span> <span class="opt" data-i18n="optional">(optional)</span></label><input type="url" id="tLink" placeholder="https://"></div>
         <div><label for="tLinkName" data-i18n="tLinkName">Text of the profile link</label><input type="text" id="tLinkName"></div>
       </div>
-      <label for="quote"><span data-i18n="quote">Quote</span> <span class="opt" data-i18n="optional">(optional)</span></label>
-      <p class="help" data-i18n="quoteHelp">One quote per line, without quotation marks.</p>
-      <textarea id="quote" style="min-height: 64px;"></textarea>
-      <label for="quoteAuthor" data-i18n="quoteAuthor">Author of the quote</label>
-      <input type="text" id="quoteAuthor">
       <label for="intro" data-i18n="intro">Short introduction</label>
       <p class="help" data-i18n="paraHelp">Leave an empty line between paragraphs.</p>
       <textarea id="intro"></textarea>
     </div>
 
     <div class="card">
-      <h2 data-i18n="s5">5. Communication</h2>
-      <div class="row">
-        <div><label for="annLink" data-i18n="annLink">Link to the Announcements forum</label><input type="url" id="annLink" placeholder="https://"></div>
-        <div><label for="annName" data-i18n="annName">Name of the forum</label><input type="text" id="annName"></div>
-      </div>
-      <label for="messages" data-i18n="messages">How students receive teacher messages</label>
-      <input type="text" id="messages">
-    </div>
-
-    <div class="card">
-      <h2 data-i18n="s6">6. Classes</h2>
-      <div class="row">
-        <div><label for="schedLink" data-i18n="schedLink">Link to the schedule</label><input type="url" id="schedLink" placeholder="https://"></div>
-        <div><label for="schedName" data-i18n="schedName">Name of the schedule system</label><input type="text" id="schedName"></div>
-      </div>
-      <label for="attendance" data-i18n="attendance">Attendance rule</label>
-      <input type="text" id="attendance">
-    </div>
-
-    <div class="card">
-      <h2 data-i18n="s7">7. Grading, exam(s), deadlines</h2>
-      <div class="row">
-        <div><label for="gradeLink" data-i18n="gradeLink">Link to the section with grading criteria</label><input type="url" id="gradeLink" placeholder="https://"></div>
-        <div><label for="gradeName" data-i18n="gradeName">Name of that section</label><input type="text" id="gradeName"></div>
-      </div>
-      <label for="deadlines" data-i18n="deadlines">Where students find the deadlines</label>
-      <input type="text" id="deadlines">
-    </div>
-
-    <div class="card">
-      <h2 data-i18n="s8">8. The use of AI</h2>
-      <label for="aiRule" data-i18n="aiRule">Course-level AI rule</label>
-      <select id="aiRule">
-        <option value="placeholder" data-i18n="aiPlaceholder">I will insert the traffic-light component on Moodle</option>
-        <option value="reported" data-i18n="aiReported">AI reported (adds the component code; English pages only)</option>
-        <option value="none" data-i18n="aiNone">No component</option>
-      </select>
+      <h2 data-i18n="s8">5. The use of AI</h2>
       <label for="aiPlain" data-i18n="aiPlain">The rule in plain language</label>
       <p class="help" data-i18n="paraHelp">Leave an empty line between paragraphs.</p>
       <textarea id="aiPlain"></textarea>
@@ -242,16 +201,9 @@ var UI = {
     workload: 'Workload (hours and credits)', hours: 'How the hours are divided',
     s3: '3. Learning objectives', objLead: 'Opening line', objectives: 'Objectives',
     s4: '4. Your teacher', tName: 'Name', tEmail: 'Email', tLink: 'Profile link', optional: '(optional)',
-    tLinkName: 'Text of the profile link', quote: 'Quote', quoteHelp: 'One quote per line, without quotation marks.',
-    quoteAuthor: 'Author of the quote', intro: 'Short introduction',
-    s5: '5. Communication', annLink: 'Link to the Announcements forum', annName: 'Name of the forum',
-    messages: 'How students receive teacher messages',
-    s6: '6. Classes', schedLink: 'Link to the schedule', schedName: 'Name of the schedule system', attendance: 'Attendance rule',
-    s7: '7. Grading, exam(s), deadlines', gradeLink: 'Link to the section with grading criteria', gradeName: 'Name of that section',
-    deadlines: 'Where students find the deadlines',
-    s8: '8. The use of AI', aiRule: 'Course-level AI rule',
-    aiPlaceholder: 'I will insert the traffic-light component on Moodle',
-    aiReported: 'AI reported (adds the component code; English pages only)', aiNone: 'No component',
+    tLinkName: 'Text of the profile link',
+    intro: 'Short introduction',
+    s8: '5. The use of AI',
     aiPlain: 'The rule in plain language',
     create: 'Create code', saved: 'Your answers stay only in this browser.',
     privacy: 'This tool does not send or save your information anywhere. Your answers stay only in this browser, on your own device.',
@@ -274,16 +226,9 @@ var UI = {
     workload: 'Työmäärä (tunnit ja opintopisteet)', hours: 'Miten tunnit jakautuvat',
     s3: '3. Osaamistavoitteet', objLead: 'Aloitusrivi', objectives: 'Tavoitteet',
     s4: '4. Opettajasi', tName: 'Nimi', tEmail: 'Sähköposti', tLink: 'Profiililinkki', optional: '(valinnainen)',
-    tLinkName: 'Profiililinkin teksti', quote: 'Sitaatti', quoteHelp: 'Yksi sitaatti riviä kohti, ilman lainausmerkkejä.',
-    quoteAuthor: 'Sitaatin kirjoittaja', intro: 'Lyhyt esittely',
-    s5: '5. Viestintä', annLink: 'Linkki ilmoitusfoorumiin', annName: 'Foorumin nimi',
-    messages: 'Miten opiskelijat saavat opettajan viestit',
-    s6: '6. Opetuskerrat', schedLink: 'Linkki aikatauluun', schedName: 'Aikataulujärjestelmän nimi', attendance: 'Läsnäolosääntö',
-    s7: '7. Arviointi, tentit ja määräajat', gradeLink: 'Linkki osioon, jossa arviointikriteerit ovat', gradeName: 'Osion nimi',
-    deadlines: 'Mistä opiskelija löytää määräajat',
-    s8: '8. Tekoälyn käyttö', aiRule: 'Kurssitason tekoälysääntö',
-    aiPlaceholder: 'Lisään liikennevalokomponentin itse Moodlessa',
-    aiReported: 'AI reported (lisää komponentin koodin; vain englanninkielisille sivuille)', aiNone: 'Ei komponenttia',
+    tLinkName: 'Profiililinkin teksti',
+    intro: 'Lyhyt esittely',
+    s8: '5. Tekoälyn käyttö',
     aiPlain: 'Sääntö selkeästi sanottuna',
     create: 'Luo koodi', saved: 'Vastauksesi pysyvät vain tässä selaimessa.',
     privacy: 'Työkalu ei lähetä tai tallenna tietojasi minnekään. Vastaukset pysyvät omassa selaimessasi.',
@@ -306,8 +251,8 @@ var PAGE = {
     schedSentence: function (a) { return 'Please find the course schedule in the ' + a + '.'; },
     gradeSentence: function (a) { return 'Please see the ' + a + ' section on the course page for grading and assessment criteria.'; },
     aiLead: 'The overall course-level rule on the use of AI is the following:',
-    aiSlot: '[Insert the AI traffic-light component here in the Moodle editor.]',
-    defaults: { objLead: 'At the end of the course,', tLinkName: 'LinkedIn', annName: 'Announcements', schedName: 'TimeEdit system', gradeName: 'Coursework' }
+    aiSlot: '[Insert the traffic-light component here]',
+    defaults: { objLead: 'At the end of the course,', tLinkName: 'LinkedIn' }
   },
   fi: {
     banner: function (n) { return '{firstname}, tervetuloa kurssille ' + n; },
@@ -319,25 +264,14 @@ var PAGE = {
     schedSentence: function (a) { return 'Löydät kurssin aikataulun täältä: ' + a + '.'; },
     gradeSentence: function (a) { return 'Löydät arvioinnin ja arviointikriteerit kurssisivun tästä osiosta: ' + a + '.'; },
     aiLead: 'Kurssin yleinen tekoälyn käyttöä koskeva sääntö on seuraava:',
-    aiSlot: '[Lisää tekoälyn liikennevalokomponentti tähän Moodlen editorissa.]',
-    defaults: { objLead: 'Kurssin jälkeen', tLinkName: 'LinkedIn', annName: 'Ilmoitukset', schedName: 'TimeEdit', gradeName: 'Kurssitehtävät' }
+    aiSlot: '[Lisää liikennevalokomponentti tähän]',
+    defaults: { objLead: 'Kurssin jälkeen', tLinkName: 'LinkedIn' }
   }
 };
 
 /* Fixed code. Do not change these strings: they are the page design. */
 var BAR = '<div style="border-left: 3px solid #069494; padding: 8px 16px; margin-bottom: 10px;">';
 var BANNER = '<h3 dir="ltr" style="text-align: left; background: #069494; border: solid 3px #069494; border-radius: 10px 0px; padding: 12px 16px; margin-bottom: 12px;">';
-var AI_REPORTED = [
-  '<div class="trafficlights c4lv-customcomp7 c4lv-custom-component">',
-  '<div class="trafficlights-container">',
-  '<div class="trafficlights-title">',
-  '<h3 style="padding-left: 40px;"><img class="trafficlights-icon img-fluid" src="https://moodle.lut.fi/pluginfile.php/1/tiny_c4l/customimagesbank/0/ai-reported-edited.png" alt="AI reported icon" width="46" height="46">AI reported</h3>',
-  '</div>',
-  '<div class="trafficlights-text" style="padding-left: 40px;"><em>AI may be used in completing the task or part of the task. The student must report the use of AI according to the teacher’s instructions. Failure to report the use of AI will be considered academic misconduct.</em></div>',
-  '</div>',
-  '</div>'
-];
-
 /* ---------- Helpers ---------- */
 function esc(s) {
   return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
@@ -448,13 +382,9 @@ function build(d, lang) {
 
   // Use of AI
   el = [];
-  var plain = paras(d.aiPlain);
-  if (plain.length || d.aiRule === 'reported') {
-    el.push(['<p>' + T.aiLead + '</p>']);
-    if (d.aiRule === 'reported' && lang === 'en') { el.push(AI_REPORTED.slice()); }
-    else if (d.aiRule !== 'none') { el.push(['<p><strong>' + T.aiSlot + '</strong></p>']); }
-    plain.forEach(function (p) { el.push(['<p>' + esc(p) + '</p>']); });
-  }
+  el.push(['<p>' + T.aiLead + '</p>']);
+  el.push(['<p><strong>' + T.aiSlot + '</strong></p>']);
+  paras(d.aiPlain).forEach(function (p) { el.push(['<p>' + esc(p) + '</p>']); });
   sec = section(T.ai, el);
   if (sec.length) { names.push(T.ai); out = out.concat(sec); }
 
@@ -466,8 +396,7 @@ function build(d, lang) {
 /* ---------- Page behaviour (browser only) ---------- */
 if (typeof document !== 'undefined') {
   var FIELDS = ['courseName', 'about', 'level', 'levelMeans', 'workload', 'hours', 'objLead', 'objectives', 'tName', 'tEmail', 'tLink',
-    'tLinkName', 'quote', 'quoteAuthor', 'intro', 'annLink', 'annName', 'messages', 'schedLink', 'schedName', 'attendance',
-    'gradeLink', 'gradeName', 'deadlines', 'aiRule', 'aiPlain'];
+    'tLinkName', 'intro', 'aiPlain'];
   var KEY = 'lab-welcome-page-builder';
   var lang = 'en';
   var $ = function (id) { return document.getElementById(id); };
