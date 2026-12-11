@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Moodle welcome page builder</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --lab-teal: #069494;
+  --lab-teal-light: #e6f7f7;
+  --lab-black: #1a1a1a;
+  --lab-white: #ffffff;
+  --lab-grey-mid: #555555;
+  --lab-grey-light: #f5f5f5;
+  --lab-grey-border: #e0e0e0;
+  --lab-footer-bg: #1a1a1a;
+  --lab-footer-text: #cccccc;
+  --green: #057a55;
+  --green-light: #def7ec;
+}
+* { box-sizing: border-box; }
+body { margin: 0; font-family: 'DM Sans', 'Helvetica Neue', Arial, sans-serif; font-size: 1rem; line-height: 1.55; color: var(--lab-black); background: var(--lab-grey-light); }
+a { color: var(--lab-teal); }
+.wrap { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+header.site { position: sticky; top: 0; z-index: 10; background: var(--lab-white); border-bottom: 1px solid var(--lab-grey-border); }
+header.site .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-top: 10px; padding-bottom: 10px; flex-wrap: wrap; }
+.credit { font-size: 0.875rem; color: var(--lab-grey-mid); margin: 0; }
+.lang { display: flex; }
+.lang button { font: inherit; font-size: 0.875rem; font-weight: 700; padding: 6px 14px; border: 1px solid var(--lab-teal); background: transparent; color: var(--lab-grey-mid); cursor: pointer; }
+.lang button + button { border-left: 0; }
+.lang button.active { background: var(--lab-teal); color: #fff; }
+.hero { background: var(--lab-teal); color: #fff; padding: 40px 0; }
+.hero h1 { font-size: 2.5rem; margin: 0 0 8px; line-height: 1.15; }
+.hero p { margin: 0; max-width: 760px; }
+main { padding: 40px 0 64px; }
+.card { background: var(--lab-white); border: 1px solid var(--lab-grey-border); padding: 24px; margin-bottom: 24px; }
+.card h2 { font-size: 1.25rem; margin: 0 0 4px; }
+.card .hint { font-size: 0.875rem; color: var(--lab-grey-mid); margin: 0 0 16px; }
+.note { background: var(--lab-teal-light); border-left: 4px solid var(--lab-teal); padding: 12px 16px; margin: 0 0 24px; }
+.note ol { margin: 6px 0 0; padding-left: 20px; }
+label { display: block; font-weight: 700; font-size: 0.875rem; margin: 14px 0 4px; }
+label .opt { font-weight: 400; color: var(--lab-grey-mid); }
+.help { font-size: 0.875rem; color: var(--lab-grey-mid); margin: 0 0 4px; }
+input[type=text], input[type=url], input[type=email], textarea, select { width: 100%; font: inherit; padding: 9px 10px; border: 1px solid #8a8a8a; background: #fff; color: var(--lab-black); border-radius: 0; }
+textarea { min-height: 96px; resize: vertical; }
+input:focus, textarea:focus, select:focus, button:focus-visible { outline: 3px solid var(--lab-teal); outline-offset: 1px; }
+.row { display: grid; grid-template-columns: 1fr 1fr; gap: 0 20px; }
+.check { display: flex; align-items: center; gap: 8px; margin-top: 14px; }
+.check input { width: 18px; height: 18px; }
+.check label { margin: 0; }
+.actions { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
+.btn { font: inherit; font-weight: 700; padding: 12px 22px; border: 2px solid var(--lab-teal); background: var(--lab-teal); color: #fff; cursor: pointer; }
+.btn.secondary { background: #fff; color: var(--lab-teal); }
+.status { font-size: 0.875rem; font-weight: 700; color: var(--green); }
+#code { min-height: 320px; font-family: Consolas, 'Courier New', monospace; font-size: 0.85rem; white-space: pre; overflow: auto; }
+.preview { border: 1px solid var(--lab-grey-border); padding: 20px; font-family: Arial, Helvetica, sans-serif; overflow-x: auto; }
+.preview h3 { font-size: 1.35rem; margin: 0 0 8px; }
+#output[hidden] { display: none; }
+footer.site { background: var(--lab-footer-bg); color: var(--lab-footer-text); padding: 24px 0; font-size: 0.875rem; }
+footer.site a { color: #fff; }
+footer.site p { margin: 0; }
+@media (max-width: 768px) { .row { grid-template-columns: 1fr; } .hero h1 { font-size: 1.9rem; } }
+</style>
+</head>
+<body>
+
+<header class="site">
+  <div class="wrap">
+    <p class="credit"><span data-i18n="designedBy">Designed by</span> <a href="https://www.linkedin.com/in/hagu1/" target="_blank" rel="noopener">Hamid Guedra</a> (<span data-i18n="langCentre">Language Centre</span>, <a href="https://lab.fi/en" target="_blank" rel="noopener">LAB University of Applied Sciences</a>)</p>
+    <div class="lang" role="group" aria-label="Language / Kieli">
+      <button type="button" id="btn-en" class="active">English</button>
+      <button type="button" id="btn-fi">Suomi</button>
+    </div>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <h1 data-i18n="title">Moodle welcome page builder</h1>
+    <p data-i18n="lead">Fill in the form. The tool creates the HTML code for a course welcome page in the LAB/LUT teal design.</p>
+  </div>
+</section>
+
+<main>
+<div class="wrap">
+
+  <div class="note">
+    <strong data-i18n="howTitle">How it works</strong>
+    <ol>
+      <li data-i18n="how2">Fill in the form. Leave a field empty to leave that part out.</li>
+      <li data-i18n="how3">Select "Create code", then copy the code.</li>
+      <li data-i18n="how4">On Moodle, open the editor's source code view, paste the code and save.</li>
+    </ol>
+    <p style="margin: 10px 0 0;" data-i18n="privacy">This tool does not send or save your information anywhere. Your answers stay only in this browser, on your own device.</p>
+  </div>
+
+  <form id="form" autocomplete="off">
+
+    <div class="card">
+      <h2 data-i18n="s1">1. Course</h2>
+      <label for="courseName" data-i18n="courseName">Course name</label>
+      <p class="help" data-i18n="courseNameHelp">Add the course code in brackets if you want it in the banner.</p>
+      <input type="text" id="courseName">
+    </div>
+
+    <div class="card">
+      <h2 data-i18n="s2">2. Course description</h2>
+      <label for="about" data-i18n="about">What is the course about?</label>
+      <p class="help" data-i18n="paraHelp">Leave an empty line between paragraphs.</p>
+      <textarea id="about"></textarea>
+      <label for="level" data-i18n="level">Level of the course</label>
+      <input type="text" id="level">
+      <label for="levelMeans" data-i18n="levelMeans">What the level means for the student</label>
+      <p class="help" data-i18n="listHelp">One point per line.</p>
+      <textarea id="levelMeans"></textarea>
+      <label for="workload" data-i18n="workload">Workload (hours and credits)</label>
+      <input type="text" id="workload">
+      <label for="hours" data-i18n="hours">How the hours are divided</label>
+      <p class="help" data-i18n="listHelp">One point per line.</p>
+      <textarea id="hours"></textarea>
+    </div>
+
+    <div class="card">
+      <h2 data-i18n="s3">3. Learning objectives</h2>
+      <label for="objLead" data-i18n="objLead">Opening line</label>
+      <input type="text" id="objLead">
+      <label for="objectives" data-i18n="objectives">Objectives</label>
+      <p class="help" data-i18n="listHelp">One point per line.</p>
+      <textarea id="objectives"></textarea>
+    </div>
+
+    <div class="card">
+      <h2 data-i18n="s4">4. Your teacher</h2>
+      <div class="row">
+        <div><label for="tName" data-i18n="tName">Name</label><input type="text" id="tName"></div>
+        <div><label for="tEmail" data-i18n="tEmail">Email</label><input type="email" id="tEmail"></div>
+        <div><label for="tLink"><span data-i18n="tLink">Profile link</span> <span class="opt" data-i18n="optional">(optional)</span></label><input type="url" id="tLink" placeholder="https://"></div>
+        <div><label for="tLinkName" data-i18n="tLinkName">Text of the profile link</label><input type="text" id="tLinkName"></div>
+      </div>
+      <label for="quote"><span data-i18n="quote">Quote</span> <span class="opt" data-i18n="optional">(optional)</span></label>
+      <p class="help" data-i18n="quoteHelp">One quote per line, without quotation marks.</p>
+      <textarea id="quote" style="min-height: 64px;"></textarea>
+      <label for="quoteAuthor" data-i18n="quoteAuthor">Author of the quote</label>
+      <input type="text" id="quoteAuthor">
+      <label for="intro" data-i18n="intro">Short introduction</label>
+      <p class="help" data-i18n="paraHelp">Leave an empty line between paragraphs.</p>
+      <textarea id="intro"></textarea>
+    </div>
+
+    <div class="card">
+      <h2 data-i18n="s5">5. Communication</h2>
+      <div class="row">
+        <div><label for="annLink" data-i18n="annLink">Link to the Announcements forum</label><input type="url" id="annLink" placeholder="https://"></div>
+        <div><label for="annName" data-i18n="annName">Name of the forum</label><input type="text" id="annName"></div>
+      </div>
+      <label for="messages" data-i18n="messages">How students receive teacher messages</label>
+      <input type="text" id="messages">
+    </div>
+
+    <div class="card">
+      <h2 data-i18n="s6">6. Classes</h2>
+      <div class="row">
+        <div><label for="schedLink" data-i18n="schedLink">Link to the schedule</label><input type="url" id="schedLink" placeholder="https://"></div>
+        <div><label for="schedName" data-i18n="schedName">Name of the schedule system</label><input type="text" id="schedName"></div>
+      </div>
+      <label for="attendance" data-i18n="attendance">Attendance rule</label>
+      <input type="text" id="attendance">
+    </div>
+
+    <div class="card">
+      <h2 data-i18n="s7">7. Grading, exam(s), deadlines</h2>
+      <div class="row">
+        <div><label for="gradeLink" data-i18n="gradeLink">Link to the section with grading criteria</label><input type="url" id="gradeLink" placeholder="https://"></div>
+        <div><label for="gradeName" data-i18n="gradeName">Name of that section</label><input type="text" id="gradeName"></div>
+      </div>
+      <label for="deadlines" data-i18n="deadlines">Where students find the deadlines</label>
+      <input type="text" id="deadlines">
+    </div>
+
+    <div class="card">
+      <h2 data-i18n="s8">8. The use of AI</h2>
+      <label for="aiRule" data-i18n="aiRule">Course-level AI rule</label>
+      <select id="aiRule">
+        <option value="placeholder" data-i18n="aiPlaceholder">I will insert the traffic-light component on Moodle</option>
+        <option value="reported" data-i18n="aiReported">AI reported (adds the component code; English pages only)</option>
+        <option value="none" data-i18n="aiNone">No component</option>
+      </select>
+      <label for="aiPlain" data-i18n="aiPlain">The rule in plain language</label>
+      <p class="help" data-i18n="paraHelp">Leave an empty line between paragraphs.</p>
+      <textarea id="aiPlain"></textarea>
+    </div>
+
+    <div class="card">
+      <div class="actions">
+        <button type="submit" class="btn" data-i18n="create">Create code</button>
+        <span class="help" data-i18n="saved" style="margin:0;">Your answers stay only in this browser.</span>
+      </div>
+    </div>
+  </form>
+
+  <div id="output" hidden>
+    <div class="card">
+      <h2 data-i18n="codeTitle">HTML code</h2>
+      <p class="hint" data-i18n="codeHint">Copy the code and paste it in the Moodle editor's source code view. Add your photo on Moodle, at the top of the left teacher card.</p>
+      <textarea id="code" readonly spellcheck="false" aria-label="HTML code"></textarea>
+      <div class="actions" style="margin-top: 12px;">
+        <button type="button" class="btn" id="copy" data-i18n="copy">Copy code</button>
+        <span class="status" id="copied" role="status"></span>
+      </div>
+    </div>
+    <div class="card">
+      <h2 data-i18n="prevTitle">Preview</h2>
+      <p class="hint" data-i18n="prevHint">The fonts and heading sizes come from Moodle, so the page looks slightly different there.</p>
+      <div class="preview" id="preview"></div>
+    </div>
+  </div>
+
+</div>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <p><span data-i18n="designedBy">Designed by</span> <a href="https://www.linkedin.com/in/hagu1/" target="_blank" rel="noopener">Hamid Guedra</a>, <span data-i18n="langCentre">Language Centre</span>, <a href="https://lab.fi/en" target="_blank" rel="noopener">LAB University of Applied Sciences</a> / <a href="https://www.lut.fi/en" target="_blank" rel="noopener">LUT University</a>. <span data-i18n="madeWith">Created with Claude.</span></p>
+  </div>
+</footer>
+
+<script>
+/* ---------- Interface text ---------- */
+var UI = {
+  en: {
+    designedBy: 'Designed by', langCentre: 'Language Centre', madeWith: 'Created with Claude.',
+    title: 'Moodle welcome page builder',
+    lead: 'Fill in the form. The tool creates the HTML code for a course welcome page in the LAB/LUT teal design.',
+    howTitle: 'How it works',
+    how2: 'Fill in the form. Leave a field empty to leave that part out.',
+    how3: 'Select "Create code", then copy the code.',
+    how4: 'On Moodle, open the editor\'s source code view, paste the code and save.',
+    s1: '1. Course', courseName: 'Course name', courseNameHelp: 'Add the course code in brackets if you want it in the banner.',
+    s2: '2. Course description', about: 'What is the course about?', paraHelp: 'Leave an empty line between paragraphs.',
+    level: 'Level of the course', levelMeans: 'What the level means for the student', listHelp: 'One point per line.',
+    workload: 'Workload (hours and credits)', hours: 'How the hours are divided',
+    s3: '3. Learning objectives', objLead: 'Opening line', objectives: 'Objectives',
+    s4: '4. Your teacher', tName: 'Name', tEmail: 'Email', tLink: 'Profile link', optional: '(optional)',
+    tLinkName: 'Text of the profile link', quote: 'Quote', quoteHelp: 'One quote per line, without quotation marks.',
+    quoteAuthor: 'Author of the quote', intro: 'Short introduction',
+    s5: '5. Communication', annLink: 'Link to the Announcements forum', annName: 'Name of the forum',
+    messages: 'How students receive teacher messages',
+    s6: '6. Classes', schedLink: 'Link to the schedule', schedName: 'Name of the schedule system', attendance: 'Attendance rule',
+    s7: '7. Grading, exam(s), deadlines', gradeLink: 'Link to the section with grading criteria', gradeName: 'Name of that section',
+    deadlines: 'Where students find the deadlines',
+    s8: '8. The use of AI', aiRule: 'Course-level AI rule',
+    aiPlaceholder: 'I will insert the traffic-light component on Moodle',
+    aiReported: 'AI reported (adds the component code; English pages only)', aiNone: 'No component',
+    aiPlain: 'The rule in plain language',
+    create: 'Create code', saved: 'Your answers stay only in this browser.',
+    privacy: 'This tool does not send or save your information anywhere. Your answers stay only in this browser, on your own device.',
+    codeTitle: 'HTML code',
+    codeHint: 'Copy the code and paste it in the Moodle editor\'s source code view. Add your photo on Moodle, at the top of the left teacher card.',
+    copy: 'Copy code', copied: 'Copied.', prevTitle: 'Preview',
+    prevHint: 'The fonts and heading sizes come from Moodle, so the page looks slightly different there.'
+  },
+  fi: {
+    designedBy: 'Suunnittelija:', langCentre: 'Kielikeskus', madeWith: 'Tehty Clauden avulla.',
+    title: 'Moodle-tervetulosivun rakentaja',
+    lead: 'Täytä lomake. Työkalu luo HTML-koodin kurssin tervetulosivulle LABin ja LUTin sinivihreällä ulkoasulla.',
+    howTitle: 'Näin työkalu toimii',
+    how2: 'Täytä lomake. Jätä kenttä tyhjäksi, jos haluat jättää kohdan pois.',
+    how3: 'Valitse "Luo koodi" ja kopioi koodi.',
+    how4: 'Avaa Moodlessa editorin lähdekoodinäkymä, liitä koodi ja tallenna.',
+    s1: '1. Kurssi', courseName: 'Kurssin nimi', courseNameHelp: 'Lisää kurssin koodi sulkeisiin, jos haluat sen palkkiin.',
+    s2: '2. Kurssin kuvaus', about: 'Mistä kurssissa on kyse?', paraHelp: 'Jätä tyhjä rivi kappaleiden väliin.',
+    level: 'Kurssin taso', levelMeans: 'Mitä taso tarkoittaa opiskelijalle', listHelp: 'Yksi kohta riviä kohti.',
+    workload: 'Työmäärä (tunnit ja opintopisteet)', hours: 'Miten tunnit jakautuvat',
+    s3: '3. Osaamistavoitteet', objLead: 'Aloitusrivi', objectives: 'Tavoitteet',
+    s4: '4. Opettajasi', tName: 'Nimi', tEmail: 'Sähköposti', tLink: 'Profiililinkki', optional: '(valinnainen)',
+    tLinkName: 'Profiililinkin teksti', quote: 'Sitaatti', quoteHelp: 'Yksi sitaatti riviä kohti, ilman lainausmerkkejä.',
+    quoteAuthor: 'Sitaatin kirjoittaja', intro: 'Lyhyt esittely',
+    s5: '5. Viestintä', annLink: 'Linkki ilmoitusfoorumiin', annName: 'Foorumin nimi',
+    messages: 'Miten opiskelijat saavat opettajan viestit',
+    s6: '6. Opetuskerrat', schedLink: 'Linkki aikatauluun', schedName: 'Aikataulujärjestelmän nimi', attendance: 'Läsnäolosääntö',
+    s7: '7. Arviointi, tentit ja määräajat', gradeLink: 'Linkki osioon, jossa arviointikriteerit ovat', gradeName: 'Osion nimi',
+    deadlines: 'Mistä opiskelija löytää määräajat',
+    s8: '8. Tekoälyn käyttö', aiRule: 'Kurssitason tekoälysääntö',
+    aiPlaceholder: 'Lisään liikennevalokomponentin itse Moodlessa',
+    aiReported: 'AI reported (lisää komponentin koodin; vain englanninkielisille sivuille)', aiNone: 'Ei komponenttia',
+    aiPlain: 'Sääntö selkeästi sanottuna',
+    create: 'Luo koodi', saved: 'Vastauksesi pysyvät vain tässä selaimessa.',
+    privacy: 'Työkalu ei lähetä tai tallenna tietojasi minnekään. Vastaukset pysyvät omassa selaimessasi.',
+    codeTitle: 'HTML-koodi',
+    codeHint: 'Kopioi koodi ja liitä se Moodlen editorin lähdekoodinäkymään. Lisää valokuvasi Moodlessa vasemman opettajakortin yläosaan.',
+    copy: 'Kopioi koodi', copied: 'Kopioitu.', prevTitle: 'Esikatselu',
+    prevHint: 'Fontit ja otsikoiden koot tulevat Moodlesta, joten sivu näyttää siellä hieman erilaiselta.'
+  }
+};
+
+/* ---------- Fixed text of the Moodle page ---------- */
+var PAGE = {
+  en: {
+    banner: function (n) { return '{firstname}, welcome to the ' + n + ' course'; },
+    onThisPage: 'On this page:',
+    description: 'Course description', objectives: 'Learning objectives', teacher: 'Your teacher', teacherLabel: 'Teacher:',
+    communication: 'Communication', classes: 'Classes', grading: 'Grading, exam(s), deadlines', gradingShort: 'Grading &amp; deadlines',
+    ai: 'The use of AI', thisMeans: 'This means that',
+    annSentence: function (a) { return 'To stay up to date on course-related information, follow the ' + a + ' section below.'; },
+    schedSentence: function (a) { return 'Please find the course schedule in the ' + a + '.'; },
+    gradeSentence: function (a) { return 'Please see the ' + a + ' section on the course page for grading and assessment criteria.'; },
+    aiLead: 'The overall course-level rule on the use of AI is the following:',
+    aiSlot: '[Insert the AI traffic-light component here in the Moodle editor.]',
+    defaults: { objLead: 'At the end of the course,', tLinkName: 'LinkedIn', annName: 'Announcements', schedName: 'TimeEdit system', gradeName: 'Coursework' }
+  },
+  fi: {
+    banner: function (n) { return '{firstname}, tervetuloa kurssille ' + n; },
+    onThisPage: 'Tällä sivulla:',
+    description: 'Kurssin kuvaus', objectives: 'Osaamistavoitteet', teacher: 'Opettajasi', teacherLabel: 'Opettaja:',
+    communication: 'Viestintä', classes: 'Opetuskerrat', grading: 'Arviointi, tentit ja määräajat', gradingShort: 'Arviointi ja määräajat',
+    ai: 'Tekoälyn käyttö', thisMeans: 'Tämä tarkoittaa, että',
+    annSentence: function (a) { return 'Seuraa kurssin ajankohtaisia tiedotteita alla olevalta foorumilta: ' + a + '.'; },
+    schedSentence: function (a) { return 'Löydät kurssin aikataulun täältä: ' + a + '.'; },
+    gradeSentence: function (a) { return 'Löydät arvioinnin ja arviointikriteerit kurssisivun tästä osiosta: ' + a + '.'; },
+    aiLead: 'Kurssin yleinen tekoälyn käyttöä koskeva sääntö on seuraava:',
+    aiSlot: '[Lisää tekoälyn liikennevalokomponentti tähän Moodlen editorissa.]',
+    defaults: { objLead: 'Kurssin jälkeen', tLinkName: 'LinkedIn', annName: 'Ilmoitukset', schedName: 'TimeEdit', gradeName: 'Kurssitehtävät' }
+  }
+};
+
+/* Fixed code. Do not change these strings: they are the page design. */
+var BAR = '<div style="border-left: 3px solid #069494; padding: 8px 16px; margin-bottom: 10px;">';
+var BANNER = '<h3 dir="ltr" style="text-align: left; background: #069494; border: solid 3px #069494; border-radius: 10px 0px; padding: 12px 16px; margin-bottom: 12px;">';
+var AI_REPORTED = [
+  '<div class="trafficlights c4lv-customcomp7 c4lv-custom-component">',
+  '<div class="trafficlights-container">',
+  '<div class="trafficlights-title">',
+  '<h3 style="padding-left: 40px;"><img class="trafficlights-icon img-fluid" src="https://moodle.lut.fi/pluginfile.php/1/tiny_c4l/customimagesbank/0/ai-reported-edited.png" alt="AI reported icon" width="46" height="46">AI reported</h3>',
+  '</div>',
+  '<div class="trafficlights-text" style="padding-left: 40px;"><em>AI may be used in completing the task or part of the task. The student must report the use of AI according to the teacher’s instructions. Failure to report the use of AI will be considered academic misconduct.</em></div>',
+  '</div>',
+  '</div>'
+];
+
+/* ---------- Helpers ---------- */
+function esc(s) {
+  return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+}
+function escAttr(s) { return esc(s).replace(/"/g, '&quot;'); }
+function clean(s) { return String(s || '').replace(/\r/g, '').trim(); }
+function lines(s) {
+  return clean(s).split('\n').map(function (x) { return x.replace(/^\s*[-•*–]\s+/, '').trim(); }).filter(Boolean);
+}
+function paras(s) {
+  return clean(s).split(/\n\s*\n/).map(function (x) { return x.replace(/\s*\n\s*/g, ' ').trim(); }).filter(Boolean);
+}
+function link(href, text) {
+  return '<strong><a href="' + escAttr(href) + '" target="_blank" rel="noopener">' + esc(text) + '</a></strong>';
+}
+/* A section body is a list of elements. Each element is a list of code lines.
+   The last <p> or <ul> in the section gets margin-bottom: 0, as on the reference page. */
+function section(heading, elements) {
+  if (!elements.length) { return []; }
+  var last = elements[elements.length - 1];
+  if (last[0] === '<ul>') { last[0] = '<ul style="margin-bottom: 0;">'; }
+  else if (last.length === 1 && last[0].indexOf('<p>') === 0) { last[0] = '<p style="margin-bottom: 0;">' + last[0].slice(3); }
+  var out = ['<h3 dir="ltr">' + heading + ':</h3>', BAR];
+  elements.forEach(function (el) { out = out.concat(el); });
+  out.push('</div>');
+  return out;
+}
+function ul(items, dir) {
+  var li = dir ? '<li dir="ltr">' : '<li>';
+  return ['<ul>'].concat(items.map(function (i) { return li + i + '</li>'; })).concat(['</ul>']);
+}
+
+/* ---------- Build the page ---------- */
+function build(d, lang) {
+  var T = PAGE[lang], names = [], out = [], sec, el;
+
+  // Course description
+  el = [];
+  paras(d.about).forEach(function (p) { el.push(['<p>' + esc(p) + '</p>']); });
+  if (clean(d.level)) { el.push(['<p><strong>' + esc(clean(d.level)) + '</strong></p>']); }
+  if (lines(d.levelMeans).length) { el.push(['<p>' + T.thisMeans + '</p>']); el.push(ul(lines(d.levelMeans).map(esc))); }
+  if (clean(d.workload)) { el.push(['<p><strong>' + esc(clean(d.workload)) + '</strong></p>']); }
+  if (lines(d.hours).length) { el.push(ul(lines(d.hours).map(esc))); }
+  sec = section(T.description, el);
+  if (sec.length) { names.push(T.description); out = out.concat(sec); }
+
+  // Learning objectives
+  el = [];
+  if (lines(d.objectives).length) {
+    if (clean(d.objLead)) { el.push(['<p>' + esc(clean(d.objLead)) + '</p>']); }
+    el.push(ul(lines(d.objectives).map(esc)));
+  }
+  sec = section(T.objectives, el);
+  if (sec.length) { names.push(T.objectives); out = out.concat(sec); }
+
+  // Teacher card (table markup is fixed)
+  var contact = [];
+  if (clean(d.tName)) { contact.push('<li>' + esc(clean(d.tName)) + '</li>'); }
+  if (clean(d.tEmail)) { contact.push('<li>' + esc(clean(d.tEmail)) + '</li>'); }
+  if (clean(d.tLink)) { contact.push('<li>' + link(clean(d.tLink), clean(d.tLinkName) || T.defaults.tLinkName) + '</li>'); }
+  var right = [];
+  var q = lines(d.quote);
+  if (q.length) {
+    var qs = q.map(function (x) { return '<em>"' + esc(x.replace(/^["“”']+|["“”']+$/g, '')) + '"</em>'; });
+    if (clean(d.quoteAuthor)) { qs.push('<em>—' + esc(clean(d.quoteAuthor)) + '</em>'); }
+    right.push('<div>' + qs.join('<br>') + '</div>', '<div> </div>', '<div>--------------------</div>', '<div> </div>');
+  }
+  paras(d.intro).forEach(function (p, i) {
+    if (i > 0) { right.push('<div> </div>'); }
+    right.push('<div>' + esc(p) + '</div>');
+  });
+  if (contact.length || right.length) {
+    names.push(T.teacher);
+    out.push('<h3 dir="ltr">' + T.teacher + ':</h3>', BAR,
+      '<table style="width: 100%; border-collapse: collapse;">', '<tbody>', '<tr>',
+      '<td style="width: 210px; vertical-align: top; padding: 0;">',
+      '<div style="background: #ffffff; border: 1px solid #e0e0e0; padding: 12px; margin-right: 12px;">',
+      '<div style="margin-top: 10px;"><strong>' + T.teacherLabel + '</strong></div>',
+      '<ul style="padding-left: 18px; margin: 6px 0 0 0;">');
+    out = out.concat(contact);
+    out.push('</ul>', '</div>', '</td>',
+      '<td style="vertical-align: top; padding: 0;">',
+      '<div style="background: #ffffff; border: 1px solid #e0e0e0; padding: 12px;">');
+    out = out.concat(right);
+    out.push('</div>', '</td>', '</tr>', '</tbody>', '</table>', '</div>');
+  }
+
+  // Communication
+  var items = [];
+  if (clean(d.annLink)) { items.push(T.annSentence(link(clean(d.annLink), clean(d.annName) || T.defaults.annName))); }
+  if (clean(d.messages)) { items.push(esc(clean(d.messages))); }
+  sec = section(T.communication, items.length ? [ul(items, true)] : []);
+  if (sec.length) { names.push(T.communication); out = out.concat(sec); }
+
+  // Classes
+  items = [];
+  if (clean(d.schedLink)) { items.push(T.schedSentence(link(clean(d.schedLink), clean(d.schedName) || T.defaults.schedName))); }
+  if (clean(d.attendance)) { items.push(esc(clean(d.attendance))); }
+  sec = section(T.classes, items.length ? [ul(items, true)] : []);
+  if (sec.length) { names.push(T.classes); out = out.concat(sec); }
+
+  // Grading
+  items = [];
+  if (clean(d.gradeLink)) { items.push(T.gradeSentence(link(clean(d.gradeLink), clean(d.gradeName) || T.defaults.gradeName))); }
+  if (clean(d.deadlines)) { items.push(esc(clean(d.deadlines))); }
+  sec = section(T.grading, items.length ? [ul(items)] : []);
+  if (sec.length) { names.push(T.gradingShort); out = out.concat(sec); }
+
+  // Use of AI
+  el = [];
+  var plain = paras(d.aiPlain);
+  if (plain.length || d.aiRule === 'reported') {
+    el.push(['<p>' + T.aiLead + '</p>']);
+    if (d.aiRule === 'reported' && lang === 'en') { el.push(AI_REPORTED.slice()); }
+    else if (d.aiRule !== 'none') { el.push(['<p><strong>' + T.aiSlot + '</strong></p>']); }
+    plain.forEach(function (p) { el.push(['<p>' + esc(p) + '</p>']); });
+  }
+  sec = section(T.ai, el);
+  if (sec.length) { names.push(T.ai); out = out.concat(sec); }
+
+  var top = [BANNER + T.banner(esc(clean(d.courseName) || '[...]')) + '</h3>'];
+  if (names.length) { top.push(BAR + '<strong>' + T.onThisPage + '</strong> ' + names.join(' · ') + '</div>'); }
+  return top.concat(out).join('\n');
+}
+
+/* ---------- Page behaviour (browser only) ---------- */
+if (typeof document !== 'undefined') {
+  var FIELDS = ['courseName', 'about', 'level', 'levelMeans', 'workload', 'hours', 'objLead', 'objectives', 'tName', 'tEmail', 'tLink',
+    'tLinkName', 'quote', 'quoteAuthor', 'intro', 'annLink', 'annName', 'messages', 'schedLink', 'schedName', 'attendance',
+    'gradeLink', 'gradeName', 'deadlines', 'aiRule', 'aiPlain'];
+  var KEY = 'lab-welcome-page-builder';
+  var lang = 'en';
+  var $ = function (id) { return document.getElementById(id); };
+
+  function read() { var d = {}; FIELDS.forEach(function (f) { d[f] = $(f).value; }); return d; }
+  function save() { try { localStorage.setItem(KEY, JSON.stringify({ lang: lang, data: read() })); } catch (e) {} }
+  function load() {
+    try {
+      var s = JSON.parse(localStorage.getItem(KEY) || 'null');
+      if (!s) { return; }
+      FIELDS.forEach(function (f) { if (s.data && s.data[f] != null) { $(f).value = s.data[f]; } });
+      if (s.lang === 'fi' || s.lang === 'en') { lang = s.lang; }
+    } catch (e) {}
+  }
+  function setLang(l, keepDefaults) {
+    var old = PAGE[lang].defaults, now = PAGE[l].defaults;
+    // Swap a default text for the other language's default, but keep anything the teacher typed.
+    Object.keys(now).forEach(function (k) {
+      if (!keepDefaults && ($(k).value === '' || $(k).value === old[k])) { $(k).value = now[k]; }
+      else if ($(k).value === '') { $(k).value = now[k]; }
+    });
+    lang = l;
+    document.documentElement.lang = l;
+    document.title = UI[l].title;
+    document.querySelectorAll('[data-i18n]').forEach(function (n) { n.textContent = UI[l][n.getAttribute('data-i18n')]; });
+    $('btn-en').classList.toggle('active', l === 'en');
+    $('btn-fi').classList.toggle('active', l === 'fi');
+    $('copied').textContent = '';
+    if (!$('output').hidden) { render(); }
+    save();
+  }
+  function render() {
+    var html = build(read(), lang);
+    $('code').value = html;
+    $('preview').innerHTML = html;
+    $('output').hidden = false;
+  }
+
+  load();
+  setLang(lang, true);
+  $('btn-en').addEventListener('click', function () { setLang('en'); });
+  $('btn-fi').addEventListener('click', function () { setLang('fi'); });
+  $('form').addEventListener('input', save);
+  $('form').addEventListener('submit', function (e) {
+    e.preventDefault();
+    render();
+    $('copied').textContent = '';
+    $('output').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+  $('copy').addEventListener('click', function () {
+    var done = function () { $('copied').textContent = UI[lang].copied; };
+    var fallback = function () { $('code').focus(); $('code').select(); try { document.execCommand('copy'); done(); } catch (e) {} };
+    if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText($('code').value).then(done, fallback); }
+    else { fallback(); }
+  });
+}
+if (typeof module !== 'undefined') { module.exports = { build: build }; }
+</script>
+</body>
+</html>
